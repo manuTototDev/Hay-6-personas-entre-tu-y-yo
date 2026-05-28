@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hay 6 personas entre tú y yo — Manuel Mendoza</title>
+  <meta name="description" content="Instalación de arte electrónico que transforma la teoría de los seis grados de separación en un dispositivo de registro físico y simulación de la alteridad. Manuel Mendoza, 2026." />
+  <meta name="author" content="Manuel Mendoza" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       LANDING — Racional
+  ══════════════════════════════════════════════════════ -->
+  <main id="landing" role="main">
+
+    <section class="landing__body" aria-labelledby="obra-titulo">
+
+      <header class="landing__header">
+        <h1 class="landing__title" id="obra-titulo">
+          Hay 6 personas<br>entre tú y yo
+        </h1>
+        <p class="landing__author">Manuel Mendoza &mdash; 2026</p>
+      </header>
+
+      <div class="landing__divider" aria-hidden="true"></div>
+
+      <p class="landing__rational">
+        «Hay 6 personas entre tú y yo» es una instalación de arte electrónico
+        que transforma la teoría de los seis grados de separación en un
+        dispositivo de registro físico y simulación de la alteridad. El sistema
+        opera a través de ocho pantallas alineadas: en los extremos, la primera
+        resguarda el rastro del visitante anterior y la última captura el rostro
+        del usuario presente en tiempo real. Mediante el uso de una IA que
+        funciona como aparato de disección biométrica, la pieza calcula la
+        pérdida y ganancia de rasgos faciales a lo largo de seis pantallas
+        intermedias, visualizando a los seres híbridos que habitan la distancia
+        entre dos extraños.
+      </p>
+      <p class="landing__rational">
+        La obra renuncia a los discursos abstractos para asentarse en una verdad
+        directa: no estamos tan lejos, solo nos hacen falta seis rostros para
+        tocarnos.
+      </p>
+
+      <button id="btn-enter" class="landing__cta" aria-label="Entrar a la experiencia">
+        Entrar
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════
+       EXPERIENCE — 8 celdas
+  ══════════════════════════════════════════════════════ -->
+  <section id="experience" aria-label="Experiencia interactiva" role="region">
+
+    <!-- Top bar -->
+    <div class="exp__topbar">
+      <span class="exp__logo" aria-hidden="true">Hay 6 personas entre tú y yo</span>
+      <span class="exp__counter" id="session-counter" aria-live="polite"></span>
+    </div>
+
+    <!-- ── 4×2 Grid ─────────────────────────────────── -->
+    <div class="exp__grid" role="list" aria-label="Pantallas de morphing">
+
+      <!-- Fila superior ─────────────────────────────── -->
+
+      <!-- Celda 1: Cámara en vivo (tu rostro) -->
+      <div class="cell cell--camera" id="cell-camera" role="listitem" aria-label="Tu cámara en vivo">
+        <video id="camera-feed" autoplay playsinline muted
+               aria-label="Feed de cámara en vivo"></video>
+        <canvas id="snapshot-canvas" aria-hidden="true"></canvas>
+        <span class="cell__label" aria-hidden="true">Tú / ahora</span>
+      </div>
+
+      <!-- Celdas 2–4: Morphings 1, 2, 3 -->
+      <div class="cell" role="listitem" aria-label="Ser intermedio 1">
+        <img class="cell__img" data-morph-index="0" alt="Ser intermedio 1" />
+        <span class="cell__label" aria-hidden="true">1 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 0s"></div>
+        </div>
+      </div>
+
+      <div class="cell" role="listitem" aria-label="Ser intermedio 2">
+        <img class="cell__img" data-morph-index="1" alt="Ser intermedio 2" />
+        <span class="cell__label" aria-hidden="true">2 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 0.2s"></div>
+        </div>
+      </div>
+
+      <div class="cell" role="listitem" aria-label="Ser intermedio 3">
+        <img class="cell__img" data-morph-index="2" alt="Ser intermedio 3" />
+        <span class="cell__label" aria-hidden="true">3 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 0.4s"></div>
+        </div>
+      </div>
+
+      <!-- Fila inferior ─────────────────────────────── -->
+
+      <!-- Celda 5: Morphing 4 -->
+      <div class="cell" role="listitem" aria-label="Ser intermedio 4">
+        <img class="cell__img" data-morph-index="3" alt="Ser intermedio 4" />
+        <span class="cell__label" aria-hidden="true">4 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 0.6s"></div>
+        </div>
+      </div>
+
+      <!-- Celda 6: Morphing 5 -->
+      <div class="cell" role="listitem" aria-label="Ser intermedio 5">
+        <img class="cell__img" data-morph-index="4" alt="Ser intermedio 5" />
+        <span class="cell__label" aria-hidden="true">5 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 0.8s"></div>
+        </div>
+      </div>
+
+      <!-- Celda 7: Morphing 6 -->
+      <div class="cell" role="listitem" aria-label="Ser intermedio 6">
+        <img class="cell__img" data-morph-index="5" alt="Ser intermedio 6" />
+        <span class="cell__label" aria-hidden="true">6 de 6</span>
+        <div class="cell__loading" aria-hidden="true">
+          <div class="cell__loading-dot" style="animation-delay: 1s"></div>
+        </div>
+      </div>
+
+      <!-- Celda 8: Último visitante -->
+      <div class="cell" role="listitem" aria-label="Último visitante">
+        <img class="cell__img" id="img-last-visitor" alt="Último visitante" />
+        <span class="cell__label" aria-hidden="true">El anterior</span>
+      </div>
+
+    </div>
+    <!-- /exp__grid -->
+
+    <!-- Bottom bar: capturar -->
+    <div class="exp__bottombar">
+      <button id="btn-back" class="exp__back" aria-label="Volver al racional">
+        ← Volver
+      </button>
+      <button id="btn-capture" class="exp__capture" aria-label="Capturar tu rostro e iniciar el morphing">
+        Capturar
+      </button>
+      <span id="exp-status" class="exp__status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+
+  </section>
+
+  <!-- Error toast -->
+  <div id="error-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

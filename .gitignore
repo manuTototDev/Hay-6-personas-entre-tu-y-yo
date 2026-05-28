@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# API keys — nunca al repositorio
+.env
+
+# Modelos descargados (pesados, se descargan automáticamente)
+morpher/face_landmarker.task
+morpher/models/
+
+# Datos de visitantes (privacidad)
+ultimo.png
+
+# Build / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# npm
+package-lock.json

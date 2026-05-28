@@ -1,0 +1,13 @@
+{
+  "name": "hay-6-personas",
+  "version": "1.0.0",
+  "description": "Versión web de la instalación Hay 6 personas entre tú y yo — Manuel Mendoza 2026",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

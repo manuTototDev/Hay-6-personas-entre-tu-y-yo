@@ -1,0 +1,383 @@
+/* ============================================================
+   HAY 6 PERSONAS ENTRE TÚ Y YO
+   Manuel Mendoza — 2026
+   Inspired by Atelier Lozano-Hemmer
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Archivo+Narrow:wght@400;500&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black:    #000000;
+  --white:    #f4f4f2;
+  --dim:      #666660;
+  --gap:      2px;
+  --duration: 800ms;
+  --font:     'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-narrow: 'Archivo Narrow', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-thumb { background: var(--dim); }
+
+/* ── Shared Utilities ───────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+/* ========================================================
+   LANDING PAGE
+   ======================================================== */
+#landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  padding: 4rem 2rem;
+  overflow-y: auto;
+}
+
+.landing__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.landing__title {
+  font-family: var(--font-narrow);
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.landing__author {
+  margin-top: 0.9rem;
+  font-family: var(--font-narrow);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.landing__body {
+  max-width: 640px;
+  text-align: left;
+}
+
+.landing__rational {
+  font-size: clamp(0.82rem, 1.3vw, 0.96rem);
+  line-height: 1.85;
+  color: #b0b0aa;
+  letter-spacing: 0.01em;
+  margin-bottom: 2.4rem;
+}
+
+.landing__rational + .landing__rational {
+  margin-top: 1.6rem;
+}
+
+.landing__cta {
+  display: block;
+  margin: 3rem auto 0;
+  width: fit-content;
+  padding: 1rem 3.2rem;
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-family: var(--font-narrow);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+  outline: none;
+}
+
+.landing__cta:hover,
+.landing__cta:focus-visible {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ── Divider line ───────────────────────────────────────── */
+.landing__divider {
+  width: 1px;
+  height: 3rem;
+  background: var(--dim);
+  margin: 0 auto 3rem;
+  opacity: 0.4;
+}
+
+/* ========================================================
+   EXPERIENCE PAGE
+   ======================================================== */
+#experience {
+  display: none;   /* revealed via JS */
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: var(--black);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Top bar ────────────────────────────────────────────── */
+.exp__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.4rem;
+  flex-shrink: 0;
+}
+
+.exp__logo {
+  font-family: var(--font-narrow);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.exp__counter {
+  font-family: var(--font-narrow);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ── Grid ───────────────────────────────────────────────── */
+.exp__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--gap);
+  flex: 1;
+  min-height: 0;
+}
+
+.cell {
+  position: relative;
+  background: var(--black);
+  overflow: hidden;
+}
+
+/* Live camera cell */
+.cell--camera video,
+.cell--camera canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hidden canvas for snapshot */
+#snapshot-canvas {
+  display: none;
+}
+
+/* Image cells (morphs + last visitor) */
+.cell__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity var(--duration) ease;
+}
+
+.cell__img.visible {
+  opacity: 1;
+}
+
+/* Cell label (tiny, bottom-left) */
+.cell__label {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.6rem;
+  font-family: var(--font-narrow);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Loading pulse overlay */
+.cell__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cell__loading.active {
+  opacity: 1;
+}
+
+.cell__loading-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dim);
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40%            { transform: scale(1);   opacity: 0.8; }
+}
+
+/* ── Bottom bar ─────────────────────────────────────────── */
+.exp__bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  flex-shrink: 0;
+  gap: 1.4rem;
+}
+
+.exp__capture {
+  padding: 0.7rem 2.6rem;
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-family: var(--font-narrow);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  outline: none;
+}
+
+.exp__capture:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
+}
+
+.exp__capture:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: var(--dim);
+  color: var(--dim);
+}
+
+.exp__status {
+  font-family: var(--font-narrow);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  min-width: 16ch;
+  text-align: left;
+}
+
+/* ── No-camera error ────────────────────────────────────── */
+.cell--no-cam {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell--no-cam p {
+  font-family: var(--font-narrow);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ── Back to landing ────────────────────────────────────── */
+.exp__back {
+  background: transparent;
+  border: none;
+  color: var(--dim);
+  font-family: var(--font-narrow);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.exp__back:hover { color: var(--white); }
+
+/* ── Error toast ────────────────────────────────────────── */
+#error-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(1rem);
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: var(--white);
+  font-family: var(--font-narrow);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  padding: 0.7rem 1.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 999;
+  max-width: 90vw;
+  text-align: center;
+}
+
+#error-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#landing {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .exp__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
